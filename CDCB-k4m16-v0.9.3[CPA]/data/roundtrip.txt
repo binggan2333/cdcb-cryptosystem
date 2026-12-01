@@ -1,0 +1,18 @@
+gcc 11.4 (Ubuntu 22.04), -O2 -Wall -Wextra, zero warnings
+
+roundtrip 123456: in=[123456] out=[123456] OK
+
+length roundtrip:
+PASS len=0   cipher=8
+PASS len=1   cipher=12
+PASS len=2   cipher=16
+PASS len=3   cipher=20
+PASS len=16  cipher=72
+PASS len=37  cipher=156
+PASS len=128 cipher=520
+PASS len=256 cipher=1032
+PASS: reorder/replay 4 decodes
+RESULT: ALL PASS
+
+Note: roundtrip uses cdcb_msg_init / cdcb_msg_encrypt / cdcb_msg_decrypt,
+      fixed master_key and base_codes, nonce incremented per frame.
